@@ -1,8 +1,8 @@
 // Builds assets/activity.svg from my GitHub contribution calendar.
 // Runs daily from .github/workflows/activity.yml. No dependencies: Node 20+.
 //
-// Data comes from the GraphQL API when a token is available, and falls back to
-// the public contributions page otherwise. Either way the numbers are GitHub's
+// Data comes from the public contributions page, with the GraphQL API as a
+// fallback. Either way the numbers are GitHub's
 // own, so the card never shows anything that isn't on my real graph.
 
 import { writeFile } from 'node:fs/promises';
@@ -43,11 +43,15 @@ async function fromPage() {
   return [...dateById].map(([id, date]) => ({ date, count: countById.get(id) ?? 0 }));
 }
 
+// The public page comes first: it is exactly what a visitor sees, private
+// contributions included. The Action's own token may not see those, so the
+// API is only a fallback for when the page can't be read.
 async function loadDays() {
-  if (TOKEN) {
-    try { return await fromGraphQL(); } catch (e) { console.warn(e.message, '— falling back to page'); }
+  try { return await fromPage(); } catch (e) {
+    if (!TOKEN) throw e;
+    console.warn(e.message, '— falling back to GraphQL');
+    return fromGraphQL();
   }
-  return fromPage();
 }
 
 function stats(days) {
