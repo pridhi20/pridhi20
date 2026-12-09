@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="280" viewBox="0 0 1200 280" role="img" aria-labelledby="title desc">
+  <title id="title">Pridhi Saini, Assistant Software Developer</title>
+  <desc id="desc">Frontend developer working with React, TypeScript and Next.js on examination and assessment platforms.</desc>
+  <style>
+    .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace; }
+  </style>
+  <defs>
+    <linearGradient id="fade" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#0d1117" stop-opacity="1"/>
+      <stop offset="1" stop-color="#0d1117" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#21262d"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="280" rx="14" fill="#0d1117"/>
+  <rect width="1200" height="280" rx="14" fill="url(#dots)"/>
+  <rect x="0" y="0" width="720" height="280" rx="14" fill="url(#fade)"/>
+  <rect x="0.5" y="0.5" width="1199" height="279" rx="14" fill="none" stroke="#30363d"/>
+
+  <!-- left: identity -->
+  <rect x="64" y="70" width="4" height="140" rx="2" fill="#2dd4bf"/>
+  <text x="92" y="92" class="mono" font-size="15" fill="#7d8590" letter-spacing="1">~/pridhi-saini</text>
+  <text x="90" y="146" class="sans" font-size="50" font-weight="700" fill="#e6edf3">Pridhi Saini</text>
+  <text x="92" y="182" class="sans" font-size="21" fill="#adbac7">Assistant Software Developer · Frontend</text>
+  <text x="92" y="212" class="mono" font-size="15" fill="#2dd4bf">React  /  TypeScript  /  Next.js</text>
+
+  <!-- right: an answer sheet, since most of my work is exam software -->
+  <g transform="translate(820 52)">
+    <rect width="300" height="176" rx="10" fill="#161b22" stroke="#30363d"/>
+    <text x="22" y="30" class="mono" font-size="11" fill="#7d8590" letter-spacing="1.5">ANSWER SHEET · SET 1</text>
+    <g class="mono" font-size="11" fill="#7d8590">
+      <text x="70" y="54">A</text><text x="112" y="54">B</text><text x="154" y="54">C</text><text x="196" y="54">D</text>
+    </g>
+    <g class="mono" font-size="11" fill="#7d8590" text-anchor="end">
+      <text x="44" y="78">01</text><text x="44" y="104">02</text><text x="44" y="130">03</text><text x="44" y="156">04</text>
+    </g>
+    <g fill="none" stroke="#3d444d" stroke-width="1.5">
+      <circle cx="74" cy="74" r="8"/><circle cx="116" cy="74" r="8"/><circle cx="158" cy="74" r="8"/>
+      <circle cx="116" cy="100" r="8"/><circle cx="158" cy="100" r="8"/><circle cx="200" cy="100" r="8"/>
+      <circle cx="74" cy="126" r="8"/><circle cx="116" cy="126" r="8"/><circle cx="200" cy="126" r="8"/>
+      <circle cx="74" cy="152" r="8"/><circle cx="158" cy="152" r="8"/><circle cx="200" cy="152" r="8"/>
+    </g>
+    <g fill="#2dd4bf">
+      <circle cx="200" cy="74" r="8"/>
+      <circle cx="74" cy="100" r="8"/>
+      <circle cx="158" cy="126" r="8"/>
+      <circle cx="116" cy="152" r="8"/>
+    </g>
+    <path d="M238 96 l7 7 l13 -15" fill="none" stroke="#2dd4bf" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="236" y="126" class="mono" font-size="11" fill="#7d8590">4 / 4</text>
+  </g>
+</svg>
