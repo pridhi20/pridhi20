@@ -90,14 +90,9 @@ A system the state board uses to collect, process and publish exam data.
 
 ### GitHub activity
 
-<p>
-  <img src="https://streak-stats.demolab.com?user=pridhi20&background=0d1117&border=30363d&stroke=30363d&ring=2dd4bf&fire=2dd4bf&currStreakNum=e6edf3&sideNums=e6edf3&currStreakLabel=2dd4bf&sideLabels=adbac7&dates=7d8590&hide_border=true" height="165" alt="Pridhi's GitHub contribution streak" />
-  <img src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=pridhi20&theme=github_dark" height="165" alt="Pridhi's GitHub stats" />
-</p>
+<img src="./assets/activity.svg" width="100%" alt="Pridhi's GitHub contribution heatmap and weekly trend for the last 12 months" />
 
-<img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=pridhi20&theme=github_dark" width="100%" alt="Pridhi's GitHub contributions over the last year" />
-
-<sub>Most of my day-to-day commits go to private organisation repositories.</sub>
+<sub>Most of my day-to-day work is in private organisation repositories. This graph rebuilds itself every day from my contribution calendar.</sub>
 
 ---
 
