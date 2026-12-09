@@ -5,7 +5,7 @@
 // fallback. Either way the numbers are GitHub's
 // own, so the card never shows anything that isn't on my real graph.
 
-import { writeFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 
 const LOGIN = process.env.GH_LOGIN || 'pridhi20';
 const OUT = process.env.OUT || 'assets/activity.svg';
@@ -71,7 +71,7 @@ function stats(days) {
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-const LEVELS = ['#161b22', '#0f3d3a', '#0f766e', '#14b8a6', '#5eead4'];
+const LEVELS = ['#161b22', '#2a2a5a', '#4338ca', '#6d6ff2', '#b4a5fd'];
 
 function render(days) {
   days.sort((a, b) => a.date.localeCompare(b.date));
@@ -137,8 +137,8 @@ function render(days) {
   .lbl{font-size:11px;fill:#7d8590}
   .num{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:24px;font-weight:700;fill:#e6edf3}
   .c{opacity:0;animation:in .45s ease-out forwards}
-  .today{stroke:#5eead4;stroke-width:1.5;animation:in .45s ease-out forwards,pulse 2.4s ease-in-out 2.2s infinite}
-  .line{fill:none;stroke:#2dd4bf;stroke-width:2;stroke-dasharray:3000;stroke-dashoffset:3000;animation:draw 2.2s ease-out .6s forwards}
+  .today{stroke:#c4b5fd;stroke-width:1.5;animation:in .45s ease-out forwards,pulse 2.4s ease-in-out 2.2s infinite}
+  .line{fill:none;stroke:url(#lg);stroke-width:2;stroke-dasharray:3000;stroke-dashoffset:3000;animation:draw 2.2s ease-out .6s forwards}
   .area{opacity:0;animation:fade 1s ease-out 1.8s forwards}
   .peak{opacity:0;animation:fade .5s ease-out 2.6s forwards}
   @keyframes in{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
@@ -147,10 +147,10 @@ function render(days) {
   @keyframes pulse{0%,100%{stroke-opacity:1}50%{stroke-opacity:.15}}
   @media (prefers-reduced-motion:reduce){.c,.today,.line,.area,.peak{animation:none;opacity:1;stroke-dashoffset:0}}
 </style>
-<defs><linearGradient id="g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2dd4bf" stop-opacity=".28"/><stop offset="1" stop-color="#2dd4bf" stop-opacity="0"/></linearGradient></defs>
+<defs><linearGradient id="g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#818cf8" stop-opacity=".30"/><stop offset="1" stop-color="#818cf8" stop-opacity="0"/></linearGradient><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#818cf8"/><stop offset="1" stop-color="#c084fc"/></linearGradient><linearGradient id="bar" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#818cf8"/><stop offset="1" stop-color="#c084fc"/></linearGradient></defs>
 <rect width="${W}" height="${H}" rx="14" fill="#0d1117"/>
 <rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="14" fill="none" stroke="#30363d"/>
-<rect x="40" y="34" width="4" height="46" rx="2" fill="#2dd4bf"/>
+<rect x="40" y="34" width="4" height="46" rx="2" fill="url(#bar)"/>
 <text x="60" y="54" class="sans" font-size="20" font-weight="600" fill="#e6edf3">Contribution activity</text>
 <text x="60" y="76" class="mono" font-size="12" fill="#7d8590">last 12 months · updated ${updated}</text>
 ${stat(690, s.total, 'contributions')}${stat(840, s.active, 'active days')}${stat(1000, `${s.longest}d`, 'longest streak')}${stat(1152, `${s.current}d`, 'current streak')}
@@ -163,7 +163,7 @@ ${rects}
 <line x1="${offsetX}" x2="${offsetX + gridW - GAP}" y1="${lineTop + lineH}" y2="${lineTop + lineH}" stroke="#21262d"/>
 <path class="area" d="${area}" fill="url(#g)"/>
 <path class="line" d="${path}"/>
-<g class="peak"><circle cx="${pts[peak][0].toFixed(1)}" cy="${pts[peak][1].toFixed(1)}" r="4" fill="#5eead4"/><text x="${pts[peak][0].toFixed(1)}" y="${(pts[peak][1] - 10).toFixed(1)}" class="lbl" text-anchor="middle">${tmax} in a week</text></g>
+<g class="peak"><circle cx="${pts[peak][0].toFixed(1)}" cy="${pts[peak][1].toFixed(1)}" r="4" fill="#c4b5fd"/><text x="${pts[peak][0].toFixed(1)}" y="${(pts[peak][1] - 10).toFixed(1)}" class="lbl" text-anchor="middle">${tmax} in a week</text></g>
 <g transform="translate(${offsetX + gridW - GAP - 5 * (CELL - 3 + 3) - 64} ${H - 24})">
 <text x="0" y="10" class="lbl">less</text>
 ${LEVELS.map((c, i) => `<rect x="${32 + i * 15}" y="0" width="12" height="12" rx="2" fill="${c}"/>`).join('')}
@@ -176,3 +176,11 @@ ${LEVELS.map((c, i) => `<rect x="${32 + i * 15}" y="0" width="12" height="12" rx
 const days = await loadDays();
 await writeFile(OUT, render(days));
 console.log(`wrote ${OUT}: ${days.length} days`);
+
+// GitHub and browsers cache README images for a few minutes, so a fixed URL can
+// show yesterday's graph. Stamp the README's link with a new version each run.
+const README = process.env.README || 'README.md';
+const stamp = new Date().toISOString().replace(/\D/g, '').slice(0, 12);
+const readme = await readFile(README, 'utf8');
+const next = readme.replace(/assets\/activity\.svg(\?v=\d+)?/g, `assets/activity.svg?v=${stamp}`);
+if (next !== readme) await writeFile(README, next);

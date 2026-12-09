@@ -1,9 +1,9 @@
 <img src="./assets/header.svg" width="100%" alt="Pridhi Saini, Assistant Software Developer. Frontend: React, TypeScript, Next.js." />
 
 <p>
-  <a href="mailto:pridhisaini74@gmail.com"><img src="https://img.shields.io/badge/Email-pridhisaini74%40gmail.com-2dd4bf?style=flat-square&logo=gmail&logoColor=white&labelColor=161b22" alt="Email: pridhisaini74@gmail.com" /></a>
-  <a href="https://linkedin.com/in/pridhi-saini-480153245"><img src="https://img.shields.io/badge/LinkedIn-pridhi--saini-2dd4bf?style=flat-square&logo=linkedin&logoColor=white&labelColor=161b22" alt="LinkedIn profile of Pridhi Saini" /></a>
-  <img src="https://img.shields.io/badge/Phone-%2B91%206284699164-2dd4bf?style=flat-square&labelColor=161b22" alt="Phone: +91 6284699164" />
+  <a href="mailto:pridhisaini74@gmail.com"><img src="https://img.shields.io/badge/Email-pridhisaini74%40gmail.com-818cf8?style=flat-square&logo=gmail&logoColor=white&labelColor=161b22" alt="Email: pridhisaini74@gmail.com" /></a>
+  <a href="https://linkedin.com/in/pridhi-saini-480153245"><img src="https://img.shields.io/badge/LinkedIn-pridhi--saini-818cf8?style=flat-square&logo=linkedin&logoColor=white&labelColor=161b22" alt="LinkedIn profile of Pridhi Saini" /></a>
+  <img src="https://img.shields.io/badge/Phone-%2B91%206284699164-818cf8?style=flat-square&labelColor=161b22" alt="Phone: +91 6284699164" />
 </p>
 
 I'm a frontend developer at **Antier Solutions**, where I build React and TypeScript apps for education boards. Most of my work is on **EduBlock Pro**, an exam platform that handles everything from candidate registration to results and certificates. I've shipped features across seven of its portals, from the CBT exam screen and biometric check-in to on-screen marking.
@@ -90,7 +90,7 @@ A system the state board uses to collect, process and publish exam data.
 
 ### GitHub activity
 
-<img src="./assets/activity.svg" width="100%" alt="Pridhi's GitHub contribution heatmap and weekly trend for the last 12 months" />
+<img src="./assets/activity.svg?v=202612091230" width="100%" alt="Pridhi's GitHub contribution heatmap and weekly trend for the last 12 months" />
 
 <sub>Most of my day-to-day work is in private organisation repositories. This graph rebuilds itself every day from my contribution calendar.</sub>
 
