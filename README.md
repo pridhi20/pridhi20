@@ -90,7 +90,7 @@ A system the state board uses to collect, process and publish exam data.
 
 ### GitHub activity
 
-<img src="./assets/activity.svg?v=202612101448" width="100%" alt="Pridhi's GitHub contribution heatmap and weekly trend for the last 12 months" />
+<img src="./assets/activity.svg?v=202612111539" width="100%" alt="Pridhi's GitHub contribution heatmap and weekly trend for the last 12 months" />
 
 <sub>Most of my day-to-day work is in private organisation repositories. This graph rebuilds itself every day from my contribution calendar.</sub>
 
